@@ -9,6 +9,9 @@ const TableComp = () => {
   const [materia, setMateria] = useState(
     'Informatica - Informatica per la Comunicazione Digitale',
   )
+
+  /* ------------------------------------------------------ */
+
   const giorni = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì']
   const ore = [
     '09:00 - 10:00',
@@ -25,10 +28,10 @@ const TableComp = () => {
 
   var corso_studi = ''
 
-  const ttl2 = 'Informatica - Informatica per la Comunicazione Digitale'
-  const splt = ttl2.split('-')
+  const aula = 'B1'
+
+  const splt = materia.split('-')
   corso_studi = splt[0].substring(0, 3).toUpperCase() + ' + '
-  //console.log(splt)
 
   const ttl = splt[1].replaceAll(' ', '')
 
@@ -40,40 +43,57 @@ const TableComp = () => {
     }
   }
 
+  /* ------------------------------------------------------ */
+
   class infoVal {
-    acr
-    cors
-    denom
-    doc
+    acronimo
+    corsoDiStudio
+    denominazione
+    docente
     constructor(denom: String, doc: String) {
-      this.acr = ''
-      this.cors = corso_studi
-      this.denom = denom
-      this.doc = doc
+      this.acronimo = ''
+      this.corsoDiStudio = corso_studi
+      this.denominazione = denom
+      this.docente = doc
 
       const vlgh = denom.split(' ')
 
       vlgh.forEach((v) => {
         if (v[0] == '(') {
-          this.acr = this.acr + ' ' + v[1]
+          this.acronimo = this.acronimo + ' ' + v[1]
         } else {
-          this.acr = this.acr + v[0]
+          this.acronimo = this.acronimo + v[0]
         }
       })
     }
   }
 
-  const infoL1 = new infoVal(
+  const info1 = new infoVal(
     'Matematica Generale (Parte 1)',
     "Sonia L'Innocente",
   )
 
-  const infoL2 = new infoVal('Programmazione Teoria', 'Michele Loreti')
+  const info2 = new infoVal('Programmazione Teoria', 'Michele Loreti')
 
-  const totvl = [infoL1, infoL2]
+  const totvl = [info1, info2]
+
+  class entryVal {
+    materiaId
+    ore: Date[] = []
+    constructor(materiaId: String, ora: Date) {
+      this.materiaId = materiaId
+      this.ore.push(ora)
+    }
+    addOra(ora: Date) {
+      this.ore.push(ora)
+    }
+  }
 
   return (
     <div>
+      <p>
+        ability to check hour , total from website = ? total hour inserted ???
+      </p>
       <div className="w-full flex justify-center items-center font-bold text-lg">
         Orario Lezioni A.A. : {anno}/{anno + 1}
       </div>
@@ -115,7 +135,7 @@ const TableComp = () => {
       <div className="h-3.5"></div>
       <table>
         <tr>
-          <th colSpan={1}>Acronimo</th>
+          <th colSpan={1}>onimoonimo</th>
           <th colSpan={1}>Corso di studi</th>
           <th colSpan={8}>Denominazione</th>
           <th colSpan={1}>Docente</th>
@@ -123,9 +143,9 @@ const TableComp = () => {
 
         {totvl.map((vl) => (
           <tr>
-            <td>{vl.acr}</td>
-            <td>{vl.cors}</td>
-            <td className="brlf">{vl.denom}</td>
+            <td>{vl.acronimo}</td>
+            <td>{vl.corsoDiStudio}</td>
+            <td className="brlf">{vl.denominazione}</td>
             <td className="nbrd"></td>
             <td className="nbrd"></td>
             <td className="nbrd"></td>
@@ -134,7 +154,7 @@ const TableComp = () => {
             <td className="nbrd"></td>
             <td className="nbrd"></td>
 
-            <td>{vl.doc}</td>
+            <td>{vl.docente}</td>
           </tr>
         ))}
       </table>
